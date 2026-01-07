@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Signup | LearnPoint</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f4f6fb;color:#333}
+a{text-decoration:none;color:inherit}
+
+/* ===== HEADER ===== */
+header{
+  background:linear-gradient(135deg,#4f46e5,#6366f1);
+  color:#fff;
+  padding:15px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+.logo{font-size:26px;font-weight:600}
+
+/* ===== NAV ===== */
+nav{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+nav a{
+  padding:6px 10px;
+  border-radius:6px;
+  transition:.3s;
+}
+nav a.active{
+  background:#ebeaf0;
+  color:#0f172a;
+  font-weight:600;
+}
+nav a:hover{
+  background:rgba(255,255,255,.25);
+}
+
+.lang-btn{
+  border:2px solid #fff;
+  background:transparent;
+  color:#fff;
+  padding:6px 14px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.lang-btn.active{
+  background:#0f172a;
+  color:#e1e5ee;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* ===== SIGNUP HERO ===== */
+.signup-hero{
+  background:url('https://images.unsplash.com/photo-1581091870624-3e3b9a94b0f0?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+  position:relative;
+  padding:120px 20px 60px;
+  text-align:center;
+  color:#fff;
+}
+.signup-hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(30,27,75,.75);
+}
+.signup-hero-content{
+  position:relative;
+  max-width:800px;
+  margin:auto;
+}
+.signup-hero h1{
+  font-size:42px;
+  margin-bottom:15px;
+}
+.signup-hero p{
+  font-size:18px;
+  opacity:.95;
+}
+
+/* ===== SIGNUP FORM ===== */
+.signup-wrapper{
+  display:flex;
+  justify-content:center;
+  padding:60px 20px 90px;
+}
+.signup-box{
+  background:#fff;
+  padding:40px 35px;
+  width:100%;
+  max-width:450px;
+  border-radius:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,.12);
+  text-align:center;
+}
+.signup-box h2{
+  font-size:30px;
+  color:#4f46e5;
+  margin-bottom:10px;
+}
+.signup-box p{
+  font-size:14px;
+  margin-bottom:25px;
+}
+.signup-box input{
+  width:100%;
+  padding:13px 14px;
+  margin-bottom:16px;
+  border:1px solid #ccc;
+  border-radius:10px;
+  font-size:14px;
+}
+.signup-box button{
+  width:100%;
+  padding:14px;
+  background:#22c55e;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+.signup-box button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(34,197,94,.4);
+}
+.signup-links{
+  margin-top:18px;
+  font-size:14px;
+}
+.signup-links a{
+  color:#4f46e5;
+  font-weight:500;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .menu-toggle{display:block}
+
+  nav{
+    position:absolute;
+    top:65px;
+    right:0;
+    width:230px;
+    background:linear-gradient(135deg,#4f46e5,#6366f1);
+    flex-direction:column;
+    padding:15px;
+    display:none;
+    border-radius:0 0 0 16px;
+  }
+  nav.show{display:flex}
+  nav a,.lang-btn{width:100%;text-align:left}
+
+  .signup-hero h1{font-size:30px}
+  .signup-hero p{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LearnPoint</div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <nav id="navMenu">
+    <a href="index.html" data-en="Home" data-hi="होम">Home</a>
+    <a href="course.html" data-en="Courses" data-hi="कोर्स">Courses</a>
+    <a href="dashboard.html" data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</a>
+    <a href="about.html" data-en="About" data-hi="हमारे बारे में">About</a>
+    <a href="contact.html" data-en="Contact" data-hi="संपर्क">Contact</a>
+    <a href="login.html" data-en="Login" data-hi="लॉगिन">Login</a>
+    <a href="signup.html" class="active" data-en="Signup" data-hi="साइनअप">Signup</a>
+    <button class="lang-btn" onclick="toggleLang()">हिंदी</button>
+  </nav>
+</header>
+
+<section class="signup-hero">
+  <div class="signup-hero-content">
+    <h1 id="hero-title">Join LearnPoint Today</h1>
+    <p id="hero-sub">Create your account & start government exam preparation</p>
+  </div>
+</section>
+
+<section class="signup-wrapper">
+  <div class="signup-box">
+    <h2 id="signup-title">Create Account</h2>
+    <p id="signup-sub">Begin your learning journey</p>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email Address">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="confirm" placeholder="Confirm Password">
+
+    <button id="signup-btn">Sign Up</button>
+
+    <div class="signup-links">
+      <p>
+        <span id="have-account">Already have an account?</span>
+        <a href="login.html" id="login-link">Login</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+let isHindi=false;
+
+function toggleMenu(){
+  document.getElementById("navMenu").classList.toggle("show");
+}
+
+function toggleLang(){
+  isHindi=!isHindi;
+  document.querySelectorAll("nav a").forEach(a=>{
+    a.textContent=isHindi?a.dataset.hi:a.dataset.en;
+  });
+
+  document.getElementById("hero-title").textContent =
+    isHindi ? "आज ही LearnPoint से जुड़ें" : "Join LearnPoint Today";
+  document.getElementById("hero-sub").textContent =
+    isHindi ? "खाता बनाएं और सरकारी परीक्षा की तैयारी शुरू करें" :
+    "Create your account & start government exam preparation";
+
+  document.getElementById("signup-title").textContent =
+    isHindi ? "नया खाता बनाएं" : "Create Account";
+  document.getElementById("signup-sub").textContent =
+    isHindi ? "अपनी पढ़ाई की शुरुआत करें" : "Begin your learning journey";
+
+  document.getElementById("name").placeholder =
+    isHindi ? "पूरा नाम" : "Full Name";
+  document.getElementById("email").placeholder =
+    isHindi ? "ईमेल एड्रेस" : "Email Address";
+  document.getElementById("password").placeholder =
+    isHindi ? "पासवर्ड" : "Password";
+  document.getElementById("confirm").placeholder =
+    isHindi ? "पासवर्ड कन्फर्म करें" : "Confirm Password";
+
+  document.getElementById("signup-btn").textContent =
+    isHindi ? "साइनअप करें" : "Sign Up";
+  document.getElementById("have-account").textContent =
+    isHindi ? "पहले से खाता है?" : "Already have an account?";
+  document.getElementById("login-link").textContent =
+    isHindi ? "लॉगिन करें" : "Login";
+
+  const btn=document.querySelector(".lang-btn");
+  btn.textContent=isHindi?"English":"हिंदी";
+  btn.classList.toggle("active",isHindi);
+}
+</script>
+
+</body>
+</html>

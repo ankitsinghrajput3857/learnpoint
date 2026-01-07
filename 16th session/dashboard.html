@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard | LearnPoint</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f4f6fb;color:#333}
+a{text-decoration:none;color:inherit}
+
+/* ===== HEADER ===== */
+header{
+  background:linear-gradient(135deg,#4f46e5,#6366f1);
+  color:#fff;
+  padding:15px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+.logo{font-size:26px;font-weight:600}
+
+/* ===== NAV ===== */
+nav{display:flex;gap:18px;align-items:center}
+nav a{
+  padding:6px 10px;
+  border-radius:6px;
+  transition:.3s;
+}
+nav a.active{
+  background:#ebeaf0;
+  color:#0f172a;
+  font-weight:600;
+}
+nav a:hover{background:rgba(255,255,255,.25)}
+
+.lang-btn{
+  border:2px solid #fff;;
+  background:transparent;
+  color:#fff;
+  padding:6px 14px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.lang-btn.active{
+  background: #0f172a;
+  color:#e1e5ee;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* ===== HERO ===== */
+.hero{
+  background:url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f') center/cover no-repeat;
+  position:relative;
+  color:#fff;
+  padding:110px 20px;
+  text-align:center;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(30,27,75,0.75);
+}
+.hero-content{position:relative;max-width:900px;margin:auto}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero p{font-size:18px;margin-bottom:10px}
+
+/* ===== STATS ===== */
+.stats{
+  max-width:1200px;
+  margin:40px auto;
+  padding:0 25px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+.stat-card{
+  background:#fff;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  text-align:center;
+  transition:.3s;
+}
+.stat-card:hover{transform:translateY(-4px);box-shadow:0 15px 30px rgba(0,0,0,.12);}
+.stat-card h3{font-size:28px;color:#4f46e5}
+.stat-card p{margin-top:8px;font-size:14px;color:#475569}
+
+/* ===== MY COURSES ===== */
+.my-courses{
+  max-width:1200px;
+  margin:60px auto;
+  padding:0 25px;
+}
+.my-courses h2{margin-bottom:25px;color:#1e1b4b}
+.course-row{
+  background:#fff;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  margin-bottom:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.course-row h4{margin-bottom:6px;color:#1e1b4b}
+.progress{
+  background:#e5e7eb;
+  border-radius:20px;
+  height:8px;
+  width:200px;
+  overflow:hidden;
+}
+.progress span{
+  display:block;
+  height:100%;
+  background:#22c55e;
+}
+
+/* ===== CHARTS ===== */
+.charts{
+  max-width:1200px;
+  margin:60px auto;
+  padding:0 25px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+.chart-card{
+  background:#fff;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .menu-toggle{display:block}
+  nav{
+    position:absolute;
+    top:65px;
+    right:0;
+    width:230px;
+    background:linear-gradient(135deg,#4f46e5,#6366f1);
+    flex-direction:column;
+    padding:15px;
+    display:none;
+    border-radius:0 0 0 16px;
+  }
+  nav.show{display:flex}
+  nav a,.lang-btn{width:100%;text-align:left}
+
+  .hero h1{font-size:30px}
+  .hero p{font-size:16px}
+  .course-row{gap:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LearnPoint</div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <nav id="navMenu">
+    <a href="index.html" data-en="Home" data-hi="होम">Home</a>
+    <a href="course.html" data-en="Courses" data-hi="कोर्स">Courses</a>
+    <a href="dashboard.html" class="active" data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</a>
+    <a href="about.html" data-en="About" data-hi="हमारे बारे में">About</a>
+    <a href="contact.html" data-en="Contact" data-hi="संपर्क">Contact</a>
+    <a href="login.html" data-en="Login" data-hi="लॉगिन">Login</a>
+    <a href="signup.html" data-en="Signup" data-hi="साइनअप">Signup</a>
+    <button class="lang-btn" onclick="toggleLang()">हिंदी</button>
+  </nav>
+</header>
+
+<!-- HERO HEADER -->
+<section class="hero">
+  <div class="hero-content">
+    <h1 id="dash-title">Welcome, Student!</h1>
+    <p id="dash-sub">Track your progress and manage your courses effectively</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat-card">
+    <h3>4</h3>
+    <p id="stat1">Enrolled Courses</p>
+  </div>
+  <div class="stat-card">
+    <h3>68%</h3>
+    <p id="stat2">Overall Progress</p>
+  </div>
+  <div class="stat-card">
+    <h3>12</h3>
+    <p id="stat3">Mock Tests Given</p>
+  </div>
+  <div class="stat-card">
+    <h3>3</h3>
+    <p id="stat4">Certificates</p>
+  </div>
+</section>
+
+<!-- CHARTS -->
+<section class="charts">
+  <div class="chart-card">
+    <canvas id="progressChart"></canvas>
+  </div>
+  <div class="chart-card">
+    <canvas id="mockTestChart"></canvas>
+  </div>
+  <div class="chart-card">
+    <canvas id="certificateChart"></canvas>
+  </div>
+</section>
+
+<!-- MY COURSES -->
+<section class="my-courses">
+  <h2 id="my-course-title">My Courses</h2>
+
+  <div class="course-row">
+    <div>
+      <h4>SSC Complete Course</h4>
+      <p>Progress</p>
+    </div>
+    <div class="progress"><span style="width:75%"></span></div>
+  </div>
+
+  <div class="course-row">
+    <div>
+      <h4>Banking Exams</h4>
+      <p>Progress</p>
+    </div>
+    <div class="progress"><span style="width:60%"></span></div>
+  </div>
+
+  <div class="course-row">
+    <div>
+      <h4>Railway Exams</h4>
+      <p>Progress</p>
+    </div>
+    <div class="progress"><span style="width:45%"></span></div>
+  </div>
+</section>
+
+<script>
+// ===== MENU & LANGUAGE =====
+let isHindi=false;
+function toggleMenu(){document.getElementById("navMenu").classList.toggle("show");}
+function toggleLang(){
+  isHindi=!isHindi;
+  document.querySelectorAll("nav a").forEach(a=>{a.textContent=isHindi?a.dataset.hi:a.dataset.en});
+  document.getElementById("dash-title").textContent=isHindi?'स्वागत है, छात्र!':'Welcome, Student!';
+  document.getElementById("dash-sub").textContent=isHindi?'अपने कोर्स और प्रगति देखें':'Track your progress and manage your courses effectively';
+  document.getElementById("stat1").textContent=isHindi?'नामांकित कोर्स':'Enrolled Courses';
+  document.getElementById("stat2").textContent=isHindi?'कुल प्रगति':'Overall Progress';
+  document.getElementById("stat3").textContent=isHindi?'दिए गए मॉक टेस्ट':'Mock Tests Given';
+  document.getElementById("stat4").textContent=isHindi?'प्रमाणपत्र':'Certificates';
+  document.getElementById("my-course-title").textContent=isHindi?'मेरे कोर्स':'My Courses';
+  const btn=document.querySelector('.lang-btn'); btn.textContent=isHindi?'English':'हिंदी'; btn.classList.toggle("active",isHindi);
+}
+
+// ===== CHARTS =====
+const progressChart=new Chart(document.getElementById('progressChart'),{
+  type:'doughnut',
+  data:{
+    labels:['Completed','Remaining'],
+    datasets:[{
+      data:[68,32],
+      backgroundColor:['#22c55e','#e5e7eb'],
+      borderWidth:0
+    }]
+  },
+  options:{plugins:{legend:{position:'bottom'}}}
+});
+
+const mockTestChart=new Chart(document.getElementById('mockTestChart'),{
+  type:'bar',
+  data:{
+    labels:['SSC','Banking','Railway','Defence'],
+    datasets:[{
+      label:'Tests Taken',
+      data:[4,3,2,3],
+      backgroundColor:'#4f46e5'
+    }]
+  },
+  options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}
+});
+
+const certificateChart=new Chart(document.getElementById('certificateChart'),{
+  type:'pie',
+  data:{
+    labels:['Obtained','Pending'],
+    datasets:[{
+      data:[3,2],
+      backgroundColor:['#22c55e','#e5e7eb']
+    }]
+  },
+  options:{plugins:{legend:{position:'bottom'}}}
+});
+</script>
+</body>
+</html>
